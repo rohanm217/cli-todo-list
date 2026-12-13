@@ -1,12 +1,11 @@
-tasks = [] #used to keep count of number of tasks
-
 def add():
     task = input("Name a task you have for the today!: ")
-    tasks.append(task)
+    with open("task.txt", "r") as numcode:
+        numcodeList = numcode.readlines()
 
-    with open("task.txt", "w") as file:
-        for count, item in enumerate(tasks, start=1):
-            file.write(f"{count}. {item}\n")
+    with open("task.txt", "a") as file:
+
+        file.write(f"{len(numcodeList) + 1}. {task}\n")
 
     print("Added to tasks!")
 

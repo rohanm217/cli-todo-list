@@ -1,16 +1,6 @@
-tasks = []
+tasks = [] #used to keep count of number of tasks
 
-# while True:
-
-
-print("TODO LIST")
-print()
-print("1. Add Task\n2. View Tasks\n3. Remove Task\n4. Edit task\n5. Quit")
-
-choice = int(input("What would you like to pick?: "))
-print()
-
-if choice == 1:
+def add():
     task = input("Name a task you have for the today!: ")
     tasks.append(task)
 
@@ -20,14 +10,19 @@ if choice == 1:
 
     print("Added to tasks!")
 
-elif choice == 2:
+def view():
+    #Reading the file
     with open("task.txt", "r") as file:
         taskContent = file.read()
-        print("--- To-Do List ---")
-        print(taskContent)
+        if taskContent:
+            print("--- To-Do List ---")
+            print(taskContent)
+        else:
+            print("There are no tasks!")
+            print()
+    
 
-elif choice == 3:
-
+def remove():
     removed_task = input("Enter the number corresponding to the task that you want to remove: ")
 
     try:
@@ -46,36 +41,45 @@ elif choice == 3:
             if actual_num != removed_task:
                 file.write(f"{count}. {actual_word}\n")
                 count += 1
-
-
+                
     print(f"Removed {removed_task} from the task list.")
 
 
-elif choice == 4:
 
-
-    edited_num = input("Enter the number for the task that you would like to edit: ")
+def edit():
+    edited_num = int(input("Enter the number for the task that you would like to edit: ")) - 1
+    edited_text = input("What would you like to replace the task with: ")
     
     with open ("task.txt", "r") as file:
         edit_lines = file.readlines()
         
-    for line in edit_lines:
-        if line.startswith(edited_num):
-                pass
-
+    edit_lines[edited_num] = str(edited_num + 1) + ". " + edited_text + "\n"
     
+    with open("task.txt", "w") as f:
+        f.writelines(edit_lines)
 
-
-elif choice == 5:
-    print("Goodbye!")
     
 
 def main():
-    while 
-    
-    
-    
-    
-    
-# else:
-#     print("Invalid option pick again.")
+    while True: 
+        print("TODO LIST")
+        print()
+        print("1. Add Task\n2. View Tasks\n3. Remove Task\n4. Edit task\n5. Quit")
+        choice = int(input("What would you like to pick?: "))
+        print()
+        if choice == 1:
+            add()
+        elif choice == 2:
+            view()
+        elif choice == 3:
+            remove()
+        elif choice == 4:
+            edit()
+        elif choice == 5:
+            break
+        
+        
+        
+
+if __name__ == "__main__":
+    main()

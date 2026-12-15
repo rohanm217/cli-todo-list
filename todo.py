@@ -1,7 +1,10 @@
 def add():
     task = input("Name a task you have for the today!: ")
-    with open("task.txt", "r") as numcode:
-        numcodeList = numcode.readlines()
+    try:
+        with open("task.txt", "r") as numcode:
+            numcodeList = numcode.readlines()
+    except FileNotFoundError:
+        print("There is no File!\n")
 
     with open("task.txt", "a") as file:
 
@@ -11,25 +14,34 @@ def add():
 
 def view():
     #Reading the file
-    with open("task.txt", "r") as file:
-        taskContent = file.read()
-        if taskContent:
-            print("--- To-Do List ---")
-            print(taskContent)
-        else:
-            print("There are no tasks!")
-            print()
-    
+    try:
+        with open("task.txt", "r") as file:
+            taskContent = file.read()
+            if taskContent:
+                print("--- To-Do List ---")
+                print(taskContent)
+            else:
+                print("There are no tasks!")
+                print()
+    except FileNotFoundError:
+        print("There is no File!\n")
+        
 
 def remove():
-    removed_task = input("Enter the number corresponding to the task that you want to remove: ")
-
+        
     try:
         with open("task.txt", "r") as file:
             lines = file.readlines()
     except FileNotFoundError:
         print("The file doesn't exist yet")
-        lines = []
+        
+    try:
+        removed_task = int(input("Enter the number corresponding to the task that you want to remove: "))
+        if removed_task >= len(lines) or removed_task == 0:
+            raise ValueError
+    except ValueError:
+        print("That is not a valid number!\n")
+        return None
 
     with open("task.txt", "w") as file:
         count = 1
@@ -46,16 +58,25 @@ def remove():
 
 
 def edit():
-    edited_num = int(input("Enter the number for the task that you would like to edit: ")) - 1
-    edited_text = input("What would you like to replace the task with: ")
-    
     with open ("task.txt", "r") as file:
-        edit_lines = file.readlines()
+            edit_lines = file.readlines()
+
+    try:
+        edited_num = int(input("Enter the number corresponding to the task that you want to remove: "))
+        if edited_num > len(edit_lines) or edited_num == 0:
+            raise ValueError()
+    except ValueError:
+        print("That is not a valid number!\n")
+        return None
+    
+    edited_text = input("What would you like to replace the task with: ")
         
-    edit_lines[edited_num] = str(edited_num + 1) + ". " + edited_text + "\n"
+    edit_lines[edited_num - 1] = str(edited_num + 1) + ". " + edited_text + "\n"
     
     with open("task.txt", "w") as f:
         f.writelines(edit_lines)
+        
+    print("Task Changed!\n")
 
     
 
@@ -64,18 +85,21 @@ def main():
         print("TODO LIST")
         print()
         print("1. Add Task\n2. View Tasks\n3. Remove Task\n4. Edit task\n5. Quit")
-        choice = int(input("What would you like to pick?: "))
-        print()
-        if choice == 1:
-            add()
-        elif choice == 2:
-            view()
-        elif choice == 3:
-            remove()
-        elif choice == 4:
-            edit()
-        elif choice == 5:
-            break
+        try:
+            choice = int(input("What would you like to pick?: "))
+            print()
+            if choice == 1:
+                add()
+            elif choice == 2:
+                view()
+            elif choice == 3:
+                remove()
+            elif choice == 4:
+                edit()
+            elif choice == 5:
+                break
+        except ValueError:
+                    print("That is not a valid option!\n")
         
         
         
